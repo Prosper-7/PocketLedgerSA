@@ -4,13 +4,13 @@
 // ============================================================
 
 import React, { useState } from "react";
+import { useAuth } from "../Auth/AuthContext";
 import {
   View, Text, StyleSheet, ScrollView, TextInput,
   TouchableOpacity, ActivityIndicator, Alert, Switch,
 } from "react-native";
 import { pythonApi } from "../api/apiClient";
 
-const USER_ID = 1;
 
 const CATEGORIES = [
   "Salary income", "Freelance income", "Rental income",
@@ -21,6 +21,8 @@ const CATEGORIES = [
 ];
 
 export default function AddTransactionScreen({ navigation }: any) {
+  const { user } = useAuth();
+  const USER_ID = user!.userId; // signed-in user; screens only render after sign-in
   const [description, setDescription] = useState("");
   const [amount, setAmount]           = useState("");
   const [date, setDate]               = useState(new Date().toISOString().split("T")[0]);

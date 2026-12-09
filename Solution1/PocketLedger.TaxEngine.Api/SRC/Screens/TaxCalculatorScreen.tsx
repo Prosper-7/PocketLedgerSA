@@ -4,15 +4,17 @@
 // ============================================================
 
 import React, { useState } from "react";
+import { useAuth } from "../Auth/AuthContext";
 import {
   View, Text, StyleSheet, ScrollView, TextInput,
   TouchableOpacity, ActivityIndicator, Alert,
 } from "react-native";
 import { calculateTax, TaxResult } from "../api/apiClient";
 
-const USER_ID = 1;
 
 export default function TaxCalculatorScreen() {
+  const { user } = useAuth();
+  const USER_ID = user!.userId; // signed-in user; screens only render after sign-in
   const [grossSalary, setGrossSalary]         = useState("");
   const [freelanceIncome, setFreelanceIncome] = useState("");
   const [retirement, setRetirement]           = useState("");

@@ -5,13 +5,13 @@
 // ============================================================
 
 import React, { useEffect, useState } from "react";
+import { useAuth } from "../Auth/AuthContext";
 import {
   View, Text, StyleSheet, ScrollView,
   TouchableOpacity, ActivityIndicator, RefreshControl,
 } from "react-native";
 import { getTransactions, getAuditFlags, checkHealth } from "../api/apiClient";
 
-const USER_ID = 1; // Replace with real auth user ID when login is added
 
 interface SummaryCard {
   label: string;
@@ -20,6 +20,8 @@ interface SummaryCard {
 }
 
 export default function DashboardScreen({ navigation }: any) {
+  const { user } = useAuth();
+  const USER_ID = user!.userId; // signed-in user; screens only render after sign-in
   const [loading, setLoading]     = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [apiStatus, setApiStatus] = useState<"ok" | "offline">("offline");

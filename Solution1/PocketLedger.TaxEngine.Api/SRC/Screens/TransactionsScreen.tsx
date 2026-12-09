@@ -5,13 +5,13 @@
 // ============================================================
 
 import React, { useEffect, useState } from "react";
+import { useAuth } from "../Auth/AuthContext";
 import {
   View, Text, StyleSheet, FlatList,
   TouchableOpacity, ActivityIndicator, RefreshControl, TextInput,
 } from "react-native";
 import { getTransactions } from "../api/apiClient";
 
-const USER_ID = 1;
 
 interface Transaction {
   transaction_id: string;
@@ -26,6 +26,8 @@ interface Transaction {
 }
 
 export default function TransactionsScreen() {
+  const { user } = useAuth();
+  const USER_ID = user!.userId; // signed-in user; screens only render after sign-in
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [filtered, setFiltered]         = useState<Transaction[]>([]);
   const [loading, setLoading]           = useState(true);

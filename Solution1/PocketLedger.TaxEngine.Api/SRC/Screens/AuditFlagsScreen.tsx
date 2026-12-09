@@ -5,13 +5,13 @@
 // ============================================================
 
 import React, { useEffect, useState } from "react";
+import { useAuth } from "../Auth/AuthContext";
 import {
   View, Text, StyleSheet, FlatList,
   TouchableOpacity, ActivityIndicator, RefreshControl, Alert,
 } from "react-native";
 import { getAuditFlags, resolveFlag } from "../api/apiClient";
 
-const USER_ID = 1;
 
 interface AuditFlag {
   flag_id: number;
@@ -37,6 +37,8 @@ const FLAG_ICONS: Record<string, string> = {
 };
 
 export default function AuditFlagsScreen() {
+  const { user } = useAuth();
+  const USER_ID = user!.userId; // signed-in user; screens only render after sign-in
   const [flags, setFlags]         = useState<AuditFlag[]>([]);
   const [loading, setLoading]     = useState(true);
   const [refreshing, setRefreshing] = useState(false);
